@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fadlullah Harun — AI-Powered Executive Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: #2a2a38;
+    --accent: #00e5a0;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #f0f0f5;
+    --muted: #888899;
+    --card-bg: #13131a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRID BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    color: var(--accent); letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+  }
+  .hero-inner { position: relative; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--accent); letter-spacing: 0.06em;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 .line2 { color: var(--accent); display: block; }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 18px; color: var(--muted); max-width: 560px; line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #0a0a0f;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+    padding: 14px 28px; border-radius: 8px; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,229,160,0.3); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); color: var(--text);
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+    padding: 14px 28px; border-radius: 8px; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 96px 0; }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800; letter-spacing: -1px; line-height: 1.15;
+    margin-bottom: 48px;
+  }
+
+  /* AI TOOLS */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+  }
+  .tool-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .tool-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,160,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .tool-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .tool-icon { font-size: 28px; margin-bottom: 12px; }
+  .tool-name {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .tool-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+  .exp-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .exp-item:hover { border-color: rgba(0,229,160,0.4); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .exp-title-block {}
+  .exp-role {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px;
+    color: var(--text);
+  }
+  .exp-company { font-size: 14px; color: var(--accent); margin-top: 3px; font-weight: 500; }
+  .exp-date {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--muted); white-space: nowrap; padding-top: 4px;
+  }
+  .exp-bullets {
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .exp-bullet {
+    display: flex; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.6;
+  }
+  .exp-bullet::before { content: '→'; color: var(--accent); flex-shrink: 0; font-weight: 700; }
+
+  /* CAPABILITIES */
+  .cap-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+  }
+  .cap-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .cap-card:hover { border-color: rgba(124,58,237,0.5); }
+  .cap-num {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--accent2); letter-spacing: 0.1em; margin-bottom: 16px;
+  }
+  .cap-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .cap-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent3); transform: translateY(-4px); }
+  .project-card::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .project-tag {
+    display: inline-block;
+    background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2);
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    padding: 3px 10px; border-radius: 100px; margin-bottom: 16px;
+    letter-spacing: 0.06em;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .project-outcome {
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* SKILLS BARS */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; }
+  .skill-row { display: flex; flex-direction: column; gap: 6px; }
+  .skill-label-row { display: flex; justify-content: space-between; }
+  .skill-name { font-size: 14px; font-weight: 500; }
+  .skill-pct { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); }
+  .skill-bar { height: 4px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skill-fill.animated { transform: scaleX(1); }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 56px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-box h2 { margin-bottom: 12px; }
+  .contact-box p { color: var(--muted); margin-bottom: 40px; font-size: 16px; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 24px;
+    text-decoration: none; color: var(--text);
+    font-size: 14px; font-weight: 500;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    text-align: center;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .contact-box { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-logo">FH_</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-tag">Available for hire · Lagos, Nigeria (Remote)</div>
+      <h1>
+        Fadlullah<br>
+        <span class="line2">Harun.</span>
+      </h1>
+      <p class="hero-sub">
+        AI-Powered Executive Assistant. I use Claude AI, Claude Code, and the broader Claude ecosystem as core daily work tools — executing faster, smarter, and more independently than anyone who doesn't.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:fadlullahharun0@gmail.com" class="btn-primary">↗ Get in Touch</a>
+        <a href="#experience" class="btn-ghost">View Experience</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years in EA & Operations</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Leadership Roles at AIESEC</div>
+        </div>
+        <div>
+          <div class="stat-num">Daily</div>
+          <div class="stat-label">Claude AI User</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Remote Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <div class="section-label">// AI Ecosystem</div>
+    <h2>I work at the cutting edge<br>of AI-assisted operations</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <div class="tool-name">Claude AI</div>
+        <div class="tool-desc">Daily use for research, drafting communications, synthesizing reports, and decision support for leadership.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">⚡</div>
+        <div class="tool-name">Claude Code</div>
+        <div class="tool-desc">Build lightweight automations and tools that eliminate repetitive overhead and accelerate execution.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🔗</div>
+        <div class="tool-name">Claude Cowork</div>
+        <div class="tool-desc">Collaborate, document, and execute cross-functional workflows at speed using the Claude ecosystem.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📊</div>
+        <div class="tool-name">G-Suite + AI</div>
+        <div class="tool-desc">Docs, Sheets, Slides, and Forms powered by AI-assisted analysis and output generation.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🧠</div>
+        <div class="tool-name">Prompt Engineering</div>
+        <div class="tool-desc">Crafting precise, structured prompts that get high-quality, actionable outputs from AI tools on the first try.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🔄</div>
+        <div class="tool-name">Workflow Automation</div>
+        <div class="tool-desc">Designing and building systems that reduce manual work, track tasks end-to-end, and surface what matters.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-label">// Work History</div>
+    <h2>Proven track record of<br>high-ownership execution</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-title-block">
+            <div class="exp-role">Recruitment Associate</div>
+            <div class="exp-company">AIESEC in Nigeria</div>
+          </div>
+          <div class="exp-date">Jul 2025 – Jan 2026</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Managed executive calendars, stakeholder communications, and confidential documentation — using Claude AI to draft and synthesize at speed.</div>
+          <div class="exp-bullet">Produced leadership-ready analytical reports by combining data analysis with AI-assisted summarization, enabling faster decision-making.</div>
+          <div class="exp-bullet">Streamlined daily operations end-to-end with minimal oversight — proactively solving problems before they escalated.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-title-block">
+            <div class="exp-role">Membership Experience Strategist</div>
+            <div class="exp-company">AIESEC in Nigeria</div>
+          </div>
+          <div class="exp-date">Jan 2025 – Jul 2025</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Analyzed and visualized membership data using G-Suite and Claude AI — surfacing strategic insights that informed leadership's engagement and retention decisions.</div>
+          <div class="exp-bullet">Developed performance improvement strategies through full-cycle ownership: data collection → analysis → recommendation → execution.</div>
+          <div class="exp-bullet">Operated cross-functionally without a fixed lane, adapting to shifting priorities and delivering consistently under ambiguity.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-title-block">
+            <div class="exp-role">Organizing Committee President — Recruitment 24/25</div>
+            <div class="exp-company">AIESEC in Ilorin</div>
+          </div>
+          <div class="exp-date">Nov 2024 – Apr 2025</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Owned the entire recruitment cycle independently: applicant tracking, interview scheduling, team task distribution, and delivery — zero dropped balls.</div>
+          <div class="exp-bullet">Redesigned the recruitment process from scratch, building structured workflows that improved team coordination and reduced manual rework significantly.</div>
+          <div class="exp-bullet">Kept leadership informed without noise — flagging risks early with proposed solutions, not just status updates.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-title-block">
+            <div class="exp-role">Team Member — Data & Intelligence</div>
+            <div class="exp-company">AIESEC in Ilorin</div>
+          </div>
+          <div class="exp-date">Jan 2025 – Jan 2026</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Managed, cleaned, and analyzed multiple complex datasets — applying AI tools to accelerate processing and surface actionable intelligence for planning.</div>
+          <div class="exp-bullet">Created clear data visualizations and accessible summary reports that enabled evidence-based decision-making across teams.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="section-label">// What I Bring</div>
+    <h2>Core capabilities built for<br>this exact role</h2>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="cap-num">01 —</div>
+        <div class="cap-title">Executive & Operations Support</div>
+        <div class="cap-desc">Calendar management, stakeholder coordination, cross-functional communication, and end-to-end project ownership — executed without step-by-step direction.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-num">02 —</div>
+        <div class="cap-title">AI-Driven Execution</div>
+        <div class="cap-desc">Daily fluency with Claude AI, Claude Code, and Claude Cowork. I find new ways to apply AI tools to improve the speed and quality of every output.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-num">03 —</div>
+        <div class="cap-title">Research & Strategic Support</div>
+        <div class="cap-desc">Deep research on business topics, competitors, and opportunities — synthesized into clear, actionable summaries leadership can act on immediately.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-num">04 —</div>
+        <div class="cap-title">Systems & Documentation</div>
+        <div class="cap-desc">Building and maintaining systems for task management, knowledge organization, and documentation that keep teams aligned without adding noise.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-num">05 —</div>
+        <div class="cap-title">Data Analysis & Reporting</div>
+        <div class="cap-desc">Processing, cleaning, and visualizing data — delivering insights in formats leadership can actually use, not just raw numbers.</div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-num">06 —</div>
+        <div class="cap-title">Hustler Mindset</div>
+        <div class="cap-desc">I see problems and solve them before anyone asks. I flag risks with solutions. I do not wait for perfect conditions. Ownership over outcomes, always.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-label">// Key Projects</div>
+    <h2>Problems solved.<br>Without being asked.</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-tag">OPERATIONS</div>
+        <div class="project-title">End-to-End Recruitment System Redesign</div>
+        <div class="project-desc">Inherited a disorganized recruitment process with no tracking, manual scheduling, and unclear ownership. Independently redesigned the entire workflow — built structured applicant tracking, standardized all communication templates using Claude AI, and assigned clear team responsibilities.</div>
+        <div class="project-outcome">→ On-time delivery · Zero dropped applicants · Reused in next cycle</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">AI-ASSISTED REPORTING</div>
+        <div class="project-title">AI-Powered Membership Intelligence Reports</div>
+        <div class="project-desc">Used Claude AI and Google Sheets to process membership engagement data across multiple cohorts. Synthesized raw data into strategic reports with visualizations and concrete recommendations — replacing weekly manual reporting with a repeatable, AI-accelerated workflow.</div>
+        <div class="project-outcome">→ Hours saved weekly · Direct leadership adoption</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">COMMUNICATIONS</div>
+        <div class="project-title">High-Volume Stakeholder Communication System</div>
+        <div class="project-desc">Managed and drafted communications across multiple internal and external stakeholders simultaneously. Built a Claude-assisted drafting system to maintain consistent tone, accuracy, and speed — enabling professional communication at volume without quality loss.</div>
+        <div class="project-outcome">→ Zero missed comms · Consistent quality at scale</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">// Skills</div>
+    <h2>What I work with every day</h2>
+    <div class="skills-grid" id="skillsGrid">
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Claude AI & Ecosystem</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.95"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Calendar & Executive Support</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Google Workspace</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.92"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Data Analysis & Reporting</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.85"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Project & Workflow Management</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.88"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Cross-Functional Communication</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Process Design & Automation</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.82"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label-row"><span class="skill-name">Research & Strategic Synthesis</span><span class="skill-pct">87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:0.87"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="section-label" style="margin-bottom:16px">// Let's Work Together</div>
+      <h2>Ready to make things happen<br>from day one.</h2>
+      <p>AI-fluent. High-ownership. Remote-ready. Let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:fadlullahharun0@gmail.com" class="contact-link">
+          <span>✉</span> fadlullahharun0@gmail.com
+        </a>
+        <a href="tel:+2348154391431" class="contact-link">
+          <span>📞</span> +234 815 439 1431
+        </a>
+        <a href="tel:+2349064488906" class="contact-link">
+          <span>📞</span> +234 906 448 8906
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Fadlullah Harun · AI-Powered Executive Assistant · Lagos, Nigeria · Built with Claude AI
+  </div>
+</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.transform = `scaleX(${bar.style.getPropertyValue('--w') || 1})`;
+          bar.classList.add('animated');
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const grid = document.getElementById('skillsGrid');
+  if (grid) observer.observe(grid);
+
+  // Stagger animate cards on scroll
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tool-card, .cap-card, .project-card, .exp-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.2s';
+    cardObserver.observe(el);
+  });
+</script>
+</body>
+</html>
